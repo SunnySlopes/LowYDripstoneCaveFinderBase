@@ -228,7 +228,7 @@ void printUsage(std::ostream &os)
         "Weirdness y-offset (separate interface):\n"
         "  --weirdness-y-offset <seed>\n"
         "                          compute and print only the seed score; the GUI\n"
-        "                          itself owns the 0.75 / 0.85 threshold decisions\n"
+        "                          itself owns the 0.65 / 0.75 threshold decisions\n"
         "\n"
         "Version names:\n"
         "  1.18, 1.18.2, 1.19, 1.19.2, 1.19.4, 1.20, 1.20.6, 1.21, 1.21.1,\n"
@@ -838,7 +838,7 @@ std::string formatWeirdnessReport(long long seed, float score)
     out << "# engine=LowYDripstoneCaveFinderBase " << kEngineVersion << "\n";
     out << std::fixed << std::setprecision(6);
     out << "weirdnessYOffset(" << seed << ") = " << score << "\n";
-    out << "# GUI thresholds: lucky < 0.75 (first tab prompt), fast-search warning > 0.85\n";
+    out << "# GUI thresholds: lucky < 0.65 (first tab prompt), fast-search warning > 0.75\n";
     return out.str();
 }
 

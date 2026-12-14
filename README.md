@@ -423,29 +423,30 @@ about 50k–100k of them (up to 200k in extreme cases) are usually needed for a 
 chance at the map's largest cave. The variance can be estimated quickly from four
 octave terms:
 
-`score = |w0A - 0.5| + |w1A - 0.5| + |w0B - 0.5| + |w1B - 0.5|`
+`score = |w0A - 0.5| + |w0B - 0.5| + (|w1A - 0.5| + |w1B - 0.5|) * 3/4`
 
-每个分项在 0–0.5 之间，总分 0–2，集中在 1 附近；分数越小，全图奇异值方差越大、
-大坑越多。实测分数 ≤ 0.75 才能比较稳定地用大坑法找到全图最大溶洞，约 20% 的
-种子满足。
+octave -7 全权，octave -6 按 3/4 计入；每个 |w-0.5| 在 0–0.5，总分 0–1.75。
+分数越小，全图奇异值方差越大、大坑越多。实测分数 &lt; 0.65 才能比较稳定地用大坑法
+找到全图最大溶洞，约 20% 的种子满足。
 
-Each term lies in 0–0.5, so the total lies in 0–2 and clusters around 1; a lower score
-means a more varied weirdness map and more pits. Empirically, 0.75 or below is needed
-to reliably find the map's largest cave this way, and about 20% of seeds qualify.
+Octave -7 is full weight and octave -6 is scaled by 3/4; each |w-0.5| lies in 0–0.5,
+so the total lies in 0–1.75. A lower score means a more varied weirdness map and more
+pits. Empirically, below 0.65 is needed to reliably find the map's largest cave this
+way, and about 20% of seeds qualify.
 
 | 分数 / Score | 含义 / Meaning |
 | --- | --- |
-| `≤ 0.75` | 大坑法通常能出全图最大溶洞；单种子搜索页会提示可以试试 / the pit search usually finds the largest cave; the single-seed tab offers it |
-| `0.75 – 0.85` | 可以碰运气，不保证 / worth a try, not guaranteed |
-| `> 0.85` | 大概率空手而归；快速单种子搜索页会提醒回退 / likely empty; the fast tab warns you to go back |
+| `< 0.65` | 大坑法通常能出全图最大溶洞；单种子搜索页会提示可以试试 / the pit search usually finds the largest cave; the single-seed tab offers it |
+| `0.65 – 0.75` | 可以碰运气，不保证 / worth a try, not guaranteed |
+| `> 0.75` | 大概率空手而归；快速单种子搜索页会提醒回退 / likely empty; the fast tab warns you to go back |
 
 分数由 `lowyd::weirdnessYOffset(seed)` 计算（`lowydripstonecavefinder.cpp`），CLI 用
-`--weirdness-y-offset` 直接查询。`0.75` / `0.85` 的阈值比较与页面跳转留在 Java
+`--weirdness-y-offset` 直接查询。`0.65` / `0.75` 的阈值比较与页面跳转留在 Java
 主模块。
 
 The score is computed by `lowyd::weirdnessYOffset(seed)`
 (`lowydripstonecavefinder.cpp`) and exposed by `--weirdness-y-offset` in the CLI. The
-`0.75` / `0.85` comparisons and tab jumps stay in the Java main module.
+`0.65` / `0.75` comparisons and tab jumps stay in the Java main module.
 
 ## 性能与 `--bench`
 

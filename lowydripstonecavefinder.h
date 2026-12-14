@@ -518,12 +518,12 @@ std::vector<Hit> getNowResults();
 /**
  * Weirdness y-offset score for one seed.
  *
- * score = |yo0A-0.5| + |yo1A-0.5| + |yo0B-0.5| + |yo1B-0.5|,
- * yo = top 24 bits of the octave fork * 2^-24.
+ * score = |yo0A-0.5| + |yo0B-0.5| + (|yo1A-0.5| + |yo1B-0.5|) * 3/4,
+ * yo = top 24 bits of the octave fork * 2^-24. Max score is 1.75.
  *
- * The Java module only compares the result with its thresholds and decides
- * whether to offer / perform the fast-search page jump; the computation
- * itself belongs to this library.
+ * The Java module only compares the result with its 0.65 / 0.75 thresholds
+ * and decides whether to offer / perform the fast-search page jump; the
+ * computation itself belongs to this library.
  */
 float weirdnessYOffset(uint64_t seed);
 

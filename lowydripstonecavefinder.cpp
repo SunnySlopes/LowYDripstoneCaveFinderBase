@@ -149,7 +149,8 @@ std::vector<Hit> finish(std::vector<Res> results)
 //
 // Faithful port of the old Java WeirdnessYOffset implementation. Java long is
 // a wrapping 64-bit value and >>> is an unsigned shift, so uint64_t is the
-// exact equivalent here. The score is only compared with 0.75 / 0.85 by the
+// exact equivalent here. Octave -6 (1a/1b) is weighted by 3/4 so the max
+// score is 1.75. The score is only compared with 0.65 / 0.75 by the
 // caller (the GUI keeps those thresholds and the page-jump decision).
 // ---------------------------------------------------------------------------
 constexpr uint64_t XRSR_MIX1 = 0xbf58476d1ce4e5b9ULL;
@@ -329,8 +330,9 @@ float weirdnessYOffset(uint64_t seed)
     const float w1a = octaveYo(a, h1);
     const float w0b = octaveYo(b, h0);
     const float w1b = octaveYo(b, h1);
-    return std::abs(w0a - 0.5f) + std::abs(w1a - 0.5f)
-        + std::abs(w0b - 0.5f) + std::abs(w1b - 0.5f);
+    /* Octave -7 (0a/0b) at full weight; octave -6 (1a/1b) at 3/4. Max = 1.75. */
+    return std::abs(w0a - 0.5f) + std::abs(w0b - 0.5f)
+        + (std::abs(w1a - 0.5f) + std::abs(w1b - 0.5f)) * 0.75f;
 }
 
 std::vector<Hit> getNowResults()
