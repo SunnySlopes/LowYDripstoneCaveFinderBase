@@ -6,7 +6,7 @@ cubiomes 作为嵌套 git 子模块放在 `cubiomes/`，可以独立构建，不
 主仓库 [LowYDripstoneCaveFinderGUI](https://github.com/SunnySlopes/LowYDripstoneCaveFinderGUI)
 通过 git 子模块引用本仓库；Java 端只负责界面、任务编排、阈值判断和页面跳转。
 
-当前 GUI 发布版本为 **1.4.3**。
+当前 GUI 发布版本为 **1.4.4**。
 
 ## 计分模型
 
